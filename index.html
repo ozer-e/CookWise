@@ -1,0 +1,87 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CookWise</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <div class="brand-mark">CW</div>
+      <div>
+        <h1>CookWise</h1>
+        <p>Recipe Finder + Grocery List + Pantry Mode</p>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Sections">
+    <button class="tab active" data-target="search">Search</button>
+    <button class="tab" data-target="pantry">Pantry</button>
+    <button class="tab" data-target="grocery">Grocery</button>
+  </nav>
+
+  <main class="container">
+    <section id="search" class="section active">
+      <div class="section-header">
+        <h2>Recipe Search</h2>
+        <p>Find recipes by name using TheMealDB.</p>
+      </div>
+      <div class="search-bar">
+        <input id="searchInput" type="text" placeholder="Search recipes (e.g., chicken, pasta)" />
+        <button id="searchBtn" class="primary">Search</button>
+      </div>
+      <div id="searchStatus" class="status"></div>
+      <div id="searchResults" class="grid"></div>
+    </section>
+
+    <section id="pantry" class="section">
+      <div class="section-header">
+        <h2>Pantry Mode</h2>
+        <p>Add ingredients you already have and get recipe suggestions.</p>
+      </div>
+      <div class="pantry-input">
+        <input id="pantryInput" type="text" placeholder="Add pantry item (e.g., eggs)" />
+        <button id="addPantryBtn" class="primary">Add</button>
+      </div>
+      <div id="pantryList" class="pill-list"></div>
+      <div class="pantry-actions">
+        <button id="suggestBtn" class="primary">Suggest Recipes</button>
+        <button id="clearPantryBtn" class="ghost">Clear Pantry</button>
+      </div>
+      <div id="pantryStatus" class="status"></div>
+      <div id="pantryResults" class="grid"></div>
+    </section>
+
+    <section id="grocery" class="section">
+      <div class="section-header">
+        <h2>Grocery List</h2>
+        <p>Auto-generated from recipes or add items manually.</p>
+      </div>
+      <div class="grocery-input">
+        <input id="groceryInput" type="text" placeholder="Add item (e.g., 2 eggs)" />
+        <button id="addGroceryBtn" class="primary">Add</button>
+      </div>
+      <div class="grocery-actions">
+        <button id="clearPurchasedBtn" class="ghost">Clear Purchased</button>
+        <button id="clearAllGroceryBtn" class="ghost">Clear All</button>
+      </div>
+      <div id="groceryStatus" class="status"></div>
+      <ul id="groceryList" class="grocery-list"></ul>
+    </section>
+  </main>
+
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <button id="closeModal" class="close-btn" aria-label="Close">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
